@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Buttons - Galaxy & Hollow Border</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  background: #1a1a2e;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding: 40px;
+}
+
+h1 {
+  color: #ffffff;
+  font-size: 24px;
+  margin-bottom: -20px;
+}
+
+/* ================================================================
+   MAIN BUTTON - GALAXY EFFECT WITH PARTICLES & SHOOTING STARS
+   ================================================================ */
+
+.galaxy-button {
+  position: relative;
+  padding: 16px 40px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 32px rgba(102, 126, 234, 0.4);
+}
+
+.galaxy-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 48px rgba(102, 126, 234, 0.6);
+}
+
+.galaxy-button:active {
+  transform: translateY(0);
+}
+
+/* Galaxy background layer */
+.galaxy-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.8) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(240, 147, 251, 0.6) 0%, transparent 50%),
+    radial-gradient(circle at 40% 20%, rgba(118, 75, 162, 0.7) 0%, transparent 40%);
+  animation: galaxy-pulse 4s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes galaxy-pulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+/* Particles container */
+.galaxy-button .particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Individual particles */
+.galaxy-button .particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 50%;
+  animation: float-particle 3s ease-in-out infinite;
+  opacity: 0;
+}
+
+/* Particle animations with different delays and positions */
+.galaxy-button .particle:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+.galaxy-button .particle:nth-child(2) { left: 20%; top: 80%; animation-delay: 0.3s; }
+.galaxy-button .particle:nth-child(3) { left: 30%; top: 40%; animation-delay: 0.6s; }
+.galaxy-button .particle:nth-child(4) { left: 40%; top: 60%; animation-delay: 0.9s; }
+.galaxy-button .particle:nth-child(5) { left: 50%; top: 30%; animation-delay: 1.2s; }
+.galaxy-button .particle:nth-child(6) { left: 60%; top: 70%; animation-delay: 1.5s; }
+.galaxy-button .particle:nth-child(7) { left: 70%; top: 50%; animation-delay: 1.8s; }
+.galaxy-button .particle:nth-child(8) { left: 80%; top: 20%; animation-delay: 2.1s; }
+.galaxy-button .particle:nth-child(9) { left: 90%; top: 60%; animation-delay: 2.4s; }
+.galaxy-button .particle:nth-child(10) { left: 15%; top: 75%; animation-delay: 2.7s; }
+
+@keyframes float-particle {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0);
+  }
+}
+
+/* Shooting stars - diagonal movement */
+.galaxy-button .shooting-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 2px 1px rgba(255, 255, 255, 0.5);
+  opacity: 0;
+}
+
+/* Top-left to bottom-right shooting stars */
+.galaxy-button .shooting-star.tl-br {
+  animation: shoot-tl-br 2s linear infinite;
+}
+
+.galaxy-button .shooting-star.tl-br:nth-child(11) { animation-delay: 0s; }
+.galaxy-button .shooting-star.tl-br:nth-child(12) { animation-delay: 0.7s; }
+.galaxy-button .shooting-star.tl-br:nth-child(13) { animation-delay: 1.4s; }
+
+@keyframes shoot-tl-br {
+  0% {
+    top: 0%;
+    left: 0%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+/* Bottom-left to top-right shooting stars */
+.galaxy-button .shooting-star.bl-tr {
+  animation: shoot-bl-tr 2.5s linear infinite;
+}
+
+.galaxy-button .shooting-star.bl-tr:nth-child(14) { animation-delay: 0.5s; }
+.galaxy-button .shooting-star.bl-tr:nth-child(15) { animation-delay: 1.2s; }
+.galaxy-button .shooting-star.bl-tr:nth-child(16) { animation-delay: 1.9s; }
+
+@keyframes shoot-bl-tr {
+  0% {
+    bottom: 0%;
+    left: 0%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 0%;
+    right: 0%;
+    opacity: 0;
+  }
+}
+
+/* Button text */
+.galaxy-button .button-text {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ================================================================
+   SECONDARY BUTTON - HOLLOW WITH ANIMATED BORDER
+   ================================================================ */
+
+.hollow-button {
+  position: relative;
+  padding: 16px 40px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #667eea;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  z-index: 1;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.hollow-button:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.hollow-button:active {
+  transform: translateY(0);
+}
+
+/* Animated gradient border */
+.hollow-button::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 12px;
+  padding: 2px;
+  background: linear-gradient(var(--angle), #667eea, #764ba2, #f093fb, #4facfe, #00f2fe, #667eea);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+  animation: rotate-border 4s linear infinite;
+}
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotate-border {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* Inner glow on hover */
+.hollow-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: radial-gradient(circle at center, rgba(102, 126, 234, 0.2) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.hollow-button:hover::after {
+  opacity: 1;
+}
+
+/* Button text */
+.hollow-button .button-text {
+  position: relative;
+  z-index: 2;
+}
+
+/* ================================================================
+   DEMO SECTION STYLING
+   ================================================================ */
+
+.button-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.button-label {
+  color: #888;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Dark mode variant */
+.dark-variant {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+}
+
+.dark-variant h2 {
+  color: #1a1a2e;
+  margin-bottom: 20px;
+}
+
+/* Code block styling */
+.code-section {
+  margin-top: 60px;
+  width: 100%;
+  max-width: 800px;
+  background: #2d2d2d;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.code-section h3 {
+  color: #ffffff;
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.code-section pre {
+  background: #1a1a1a;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  color: #a0a0a0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.code-section code {
+  font-family: 'Monaco', 'Courier New', monospace;
+}
+</style>
+</head>
+<body>
+  <h1>🎨 Animated Buttons Preview</h1>
+
+  <!-- Galaxy Button Demo -->
+  <div class="button-demo">
+    <div class="button-label">Main Button - Galaxy Effect</div>
+    <button class="galaxy-button">
+      <div class="particles">
+        <!-- Floating particles -->
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+
+        <!-- Shooting stars (top-left to bottom-right) -->
+        <span class="shooting-star tl-br"></span>
+        <span class="shooting-star tl-br"></span>
+        <span class="shooting-star tl-br"></span>
+
+        <!-- Shooting stars (bottom-left to top-right) -->
+        <span class="shooting-star bl-tr"></span>
+        <span class="shooting-star bl-tr"></span>
+        <span class="shooting-star bl-tr"></span>
+      </div>
+      <span class="button-text">Generate Summary</span>
+    </button>
+  </div>
+
+  <!-- Hollow Button Demo -->
+  <div class="button-demo">
+    <div class="button-label">Secondary Button - Hollow Animated Border</div>
+    <button class="hollow-button">
+      <span class="button-text">View Transcript</span>
+    </button>
+  </div>
+
+  <!-- Code Examples -->
+  <div class="code-section">
+    <h3>📋 HTML Structure</h3>
+    <pre><code>&lt;!-- Galaxy Button --&gt;
+&lt;button class="galaxy-button"&gt;
+  &lt;div class="particles"&gt;
+    &lt;!-- 10 floating particles --&gt;
+    &lt;span class="particle"&gt;&lt;/span&gt;
+    &lt;!-- ...repeat 9 more times... --&gt;
+
+    &lt;!-- 6 shooting stars (3 each direction) --&gt;
+    &lt;span class="shooting-star tl-br"&gt;&lt;/span&gt;
+    &lt;span class="shooting-star bl-tr"&gt;&lt;/span&gt;
+    &lt;!-- ...repeat 4 more times... --&gt;
+  &lt;/div&gt;
+  &lt;span class="button-text"&gt;Generate Summary&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;!-- Hollow Animated Border Button --&gt;
+&lt;button class="hollow-button"&gt;
+  &lt;span class="button-text"&gt;View Transcript&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+  </div>
+
+  <div class="code-section">
+    <h3>✨ Features</h3>
+    <pre><code>Galaxy Button:
+✅ Pulsing gradient background
+✅ 10 floating particles with random positions
+✅ 6 shooting stars (3 diagonal directions)
+✅ Smooth hover effects with elevation
+✅ Glowing shadow
+
+Hollow Button:
+✅ Transparent background
+✅ Rotating rainbow gradient border
+✅ Smooth color transitions
+✅ Inner glow on hover
+✅ Text color change on hover</code></pre>
+  </div>
+
+</body>
+</html>

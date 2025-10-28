@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YT Video Summarizer Icon Generator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 800px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      font-size: 32px;
+      color: #2d3748;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #718096;
+      margin-bottom: 40px;
+      font-size: 16px;
+    }
+
+    .icons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .icon-card {
+      background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+      border-radius: 16px;
+      padding: 30px;
+      text-align: center;
+      border: 2px solid #e2e8f0;
+      transition: all 0.3s ease;
+    }
+
+    .icon-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+      border-color: #667eea;
+    }
+
+    .icon-preview {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      display: inline-block;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .icon-size {
+      font-size: 14px;
+      font-weight: 700;
+      color: #667eea;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .download-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+    }
+
+    .download-btn:active {
+      transform: translateY(0);
+    }
+
+    .download-all {
+      text-align: center;
+      padding: 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 16px;
+      margin-top: 20px;
+    }
+
+    .download-all h3 {
+      color: white;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .download-all-btn {
+      background: white;
+      color: #667eea;
+      border: none;
+      padding: 16px 40px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .download-all-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .instructions {
+      background: #fff5e6;
+      border-left: 4px solid #ffa500;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 30px;
+    }
+
+    .instructions h3 {
+      color: #2d3748;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .instructions ol {
+      margin-left: 20px;
+      color: #4a5568;
+      line-height: 1.8;
+    }
+
+    .instructions code {
+      background: #2d3748;
+      color: #a0aec0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    canvas {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 YT Video Summarizer Icon Generator</h1>
+    <p class="subtitle">Download extension icons in all required sizes</p>
+
+    <div class="icons-grid">
+      <!-- 16x16 Icon -->
+      <div class="icon-card">
+        <div class="icon-size">16 × 16</div>
+        <div class="icon-preview">
+          <svg id="icon16" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="grad16" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <rect width="24" height="24" rx="5" fill="url(#grad16)"/>
+            <path d="M12 6L6 9.5L12 13L18 9.5L12 6Z" fill="white" stroke="white" stroke-width="1"/>
+            <path d="M6 14.5L12 18L18 14.5" stroke="white" stroke-width="1" stroke-linecap="round"/>
+            <path d="M6 11.5L12 15L18 11.5" stroke="white" stroke-width="1" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <button class="download-btn" onclick="downloadIcon(16)">Download 16×16</button>
+      </div>
+
+      <!-- 48x48 Icon -->
+      <div class="icon-card">
+        <div class="icon-size">48 × 48</div>
+        <div class="icon-preview">
+          <svg id="icon48" width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="grad48" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <rect width="24" height="24" rx="5" fill="url(#grad48)"/>
+            <path d="M12 6L6 9.5L12 13L18 9.5L12 6Z" fill="white" stroke="white" stroke-width="1"/>
+            <path d="M6 14.5L12 18L18 14.5" stroke="white" stroke-width="1" stroke-linecap="round"/>
+            <path d="M6 11.5L12 15L18 11.5" stroke="white" stroke-width="1" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <button class="download-btn" onclick="downloadIcon(48)">Download 48×48</button>
+      </div>
+
+      <!-- 128x128 Icon -->
+      <div class="icon-card">
+        <div class="icon-size">128 × 128</div>
+        <div class="icon-preview">
+          <svg id="icon128" width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="grad128" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <rect width="24" height="24" rx="5" fill="url(#grad128)"/>
+            <path d="M12 6L6 9.5L12 13L18 9.5L12 6Z" fill="white" stroke="white" stroke-width="1"/>
+            <path d="M6 14.5L12 18L18 14.5" stroke="white" stroke-width="1" stroke-linecap="round"/>
+            <path d="M6 11.5L12 15L18 11.5" stroke="white" stroke-width="1" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <button class="download-btn" onclick="downloadIcon(128)">Download 128×128</button>
+      </div>
+    </div>
+
+    <div class="download-all">
+      <h3>📦 Download All Icons</h3>
+      <button class="download-all-btn" onclick="downloadAllIcons()">Download All (ZIP)</button>
+    </div>
+
+    <div class="instructions">
+      <h3>📋 Installation Instructions</h3>
+      <ol>
+        <li>Click each download button to save the icons</li>
+        <li>Move the downloaded icons to the <code>icons/</code> folder in your extension directory</li>
+        <li>Make sure the files are named exactly: <code>icon16.png</code>, <code>icon48.png</code>, and <code>icon128.png</code></li>
+        <li>Reload your extension in <code>chrome://extensions/</code></li>
+      </ol>
+    </div>
+  </div>
+
+  <canvas id="canvas"></canvas>
+
+  <script>
+    function downloadIcon(size) {
+      const svg = document.getElementById(`icon${size}`).cloneNode(true);
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+
+      // Set canvas size
+      canvas.width = size;
+      canvas.height = size;
+
+      // Create SVG data URL
+      const svgData = new XMLSerializer().serializeToString(svg);
+      const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+
+      // Create image and draw to canvas
+      const img = new Image();
+      img.onload = function() {
+        ctx.clearRect(0, 0, size, size);
+        ctx.drawImage(img, 0, 0, size, size);
+
+        // Convert to PNG and download
+        canvas.toBlob(function(blob) {
+          const link = document.createElement('a');
+          link.download = `icon${size}.png`;
+          link.href = URL.createObjectURL(blob);
+          link.click();
+          URL.revokeObjectURL(url);
+        }, 'image/png');
+      };
+      img.src = url;
+    }
+
+    async function downloadAllIcons() {
+      // Download all three sizes
+      await downloadIcon(16);
+      setTimeout(() => downloadIcon(48), 500);
+      setTimeout(() => downloadIcon(128), 1000);
+
+      alert('All icons are being downloaded! Please move them to the icons/ folder.');
+    }
+  </script>
+</body>
+</html>
